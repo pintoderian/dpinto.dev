@@ -7,12 +7,15 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "cv": "node scripts/cv-pdf.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
     "@astrojs/vercel": "^12.0.2",
-    "astro": "^7.5.2"
+    "@iconify-json/solar": "^1.2.18",
+    "astro": "^7.5.2",
+    "astro-icon": "^1.2.0"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",

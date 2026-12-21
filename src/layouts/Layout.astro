@@ -1,5 +1,6 @@
 ---
 import "@/styles/global.css";
+import { profile, experience, education, certifications } from "@/data/profile";
 
 interface Props {
   title?: string;
@@ -7,13 +8,28 @@ interface Props {
 }
 
 const {
-  title = "Derian Pinto — Full Stack Developer",
-  description = "Founder @ Codegea. Sistemas empresariales, integraciones y APIs a medida — 8+ años llevando software a producción en Ecuador."
+  title = `${profile.name} — Senior Full Stack Developer y consultor de software`,
+  description = "Senior Full Stack Developer con 8 años en producción y dos SaaS propios. SaaS a medida, integraciones ERP y pagos, IA aplicada y migraciones sin detener la operación. Contratos remotos, proyectos y consultoría."
 } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const ogImageURL = new URL("/og.jpg", Astro.site);
 const ahrefsKey = import.meta.env.PUBLIC_AHREFS;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  jobTitle: profile.role,
+  url: profile.site,
+  email: `mailto:${profile.email}`,
+  address: { "@type": "PostalAddress", addressLocality: "Guayaquil", addressCountry: "EC" },
+  worksFor: { "@type": "Organization", name: profile.company.name, url: profile.company.url },
+  alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school })),
+  hasCredential: certifications.map((c) => ({ "@type": "EducationalOccupationalCredential", name: c })),
+  knowsAbout: [...new Set(experience.flatMap((j) => j.stack))],
+  sameAs: [profile.social.linkedin, profile.social.github, profile.company.url]
+};
 ---
 
 <!doctype html>
@@ -22,45 +38,42 @@ const ahrefsKey = import.meta.env.PUBLIC_AHREFS;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="generator" content={Astro.generator} />
-
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131110" media="(prefers-color-scheme: dark)" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:image" content={ogImageURL} />
     <meta property="og:locale" content="es_EC" />
-    <meta property="og:site_name" content="Derian Pinto" />
+    <meta property="og:site_name" content={profile.name} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageURL} />
-
     <meta name="robots" content="index, follow" />
-
     <link rel="icon" href="/favicon.ico" sizes="any" />
+
+    <!-- Aplica el tema antes de pintar para que no parpadee: preferencia guardada o la del sistema. -->
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem("theme");
+        const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-
-    {
-      ahrefsKey && (
-        <script
-          async
-          src="https://analytics.ahrefs.com/analytics.js"
-          data-key={ahrefsKey}
-        />
-      )
-    }
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {ahrefsKey && <script async src="https://analytics.ahrefs.com/analytics.js" data-key={ahrefsKey} />}
   </head>
-  <body class="bg-paper text-ink font-sans antialiased">
+  <body data-mode="equipo">
     <slot />
   </body>
 </html>

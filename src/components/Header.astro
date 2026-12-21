@@ -1,0 +1,53 @@
+---
+import { Image } from "astro:assets";
+import { Icon } from "astro-icon/components";
+import photo from "@/assets/derian.jpg";
+import { profile } from "@/data/profile";
+---
+
+<nav class="top row">
+  <div class="col">
+    <a class="logo" href="/">
+      <Image src={photo} alt="" width={64} height={64} />
+      {profile.shortName}
+    </a>
+    <div class="actions">
+      <button class="theme" type="button" aria-label="Cambiar a modo oscuro" data-theme-toggle>
+        <Icon name="solar:moon-linear" class="moon" />
+        <Icon name="solar:sun-2-linear" class="sun" />
+      </button>
+      <a class="btn btn-dark" href="#contacto">Contácteme</a>
+    </div>
+  </div>
+</nav>
+
+<style>
+  .top .col { display: flex; justify-content: space-between; align-items: center; height: 72px; }
+  .logo { font-weight: 800; font-size: 17px; display: flex; gap: 10px; align-items: center; }
+  .logo img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: top; }
+  .actions { display: flex; gap: 10px; align-items: center; }
+  .btn { height: 40px; padding: 0 16px; font-size: 14px; }
+  .theme {
+    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+    border: 1px solid var(--line); color: var(--text); font-size: 20px; cursor: pointer; background: transparent;
+  }
+  .theme:hover { border-color: var(--ink); color: var(--ink); }
+  .sun { display: none; }
+  :global(:root[data-theme="dark"]) .sun { display: block; }
+  :global(:root[data-theme="dark"]) .moon { display: none; }
+</style>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]")!;
+  const sync = () => {
+    const dark = document.documentElement.dataset.theme === "dark";
+    button.setAttribute("aria-label", dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro");
+  };
+  button.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    sync();
+  });
+  sync();
+</script>
