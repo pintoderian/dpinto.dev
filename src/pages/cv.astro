@@ -1,0 +1,125 @@
+---
+// Versión imprimible del CV. `pnpm cv` la convierte en public/cv/*.pdf.
+// Formato pensado para ATS: una sola columna, títulos estándar, texto seleccionable,
+// sin tablas, iconos ni imágenes.
+import { profile, experience, education, certifications, skills } from "@/data/profile";
+
+const host = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>{profile.name} — CV — {profile.role}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header>
+      <h1>{profile.name}</h1>
+      <p class="title">{profile.headline}</p>
+      <p class="contact">
+        <span>{profile.location}</span>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href={profile.site}>{host(profile.site)}</a>
+        <a href={profile.social.linkedin}>{host(profile.social.linkedin)}</a>
+        <a href={profile.social.github}>{host(profile.social.github)}</a>
+      </p>
+    </header>
+
+    <section>
+      <h2>Resumen profesional</h2>
+      <p>{profile.summary}</p>
+    </section>
+
+    <section>
+      <h2>Experiencia profesional</h2>
+      {experience.map((job) => (
+        <article>
+          <div class="head">
+            <h3>{job.role} <span>· {job.company}</span></h3>
+            <p class="dates">{job.from} – {job.to}</p>
+          </div>
+          <p class="place">{job.location}</p>
+          <p class="sum">{job.summary}</p>
+          <ul>{job.highlights.map((h) => <li>{h}</li>)}</ul>
+          {job.clients && <p class="meta"><strong>Clientes:</strong> {job.clients}</p>}
+          <p class="meta"><strong>Tecnologías:</strong> {job.stack.join(", ")}</p>
+        </article>
+      ))}
+    </section>
+
+    <section>
+      <h2>Habilidades técnicas</h2>
+      <ul class="skills">
+        {skills.map((s) => <li><strong>{s.group}:</strong> {s.items}</li>)}
+      </ul>
+    </section>
+
+    <section class="pair">
+      <div>
+        <h2>Educación</h2>
+        {education.map((e) => (
+          <p><strong>{e.title}</strong><br />{e.school}<br />{e.dates}</p>
+        ))}
+      </div>
+      <div>
+        <h2>Certificaciones</h2>
+        {certifications.map((c) => <p><strong>{c}</strong></p>)}
+      </div>
+    </section>
+  </body>
+</html>
+
+<style is:global>
+  @page { size: A4; margin: 13mm 15mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #14110f; --text: #38332e; --muted: #6f6861; --acc: #c2410c; --line: #e7e1db; }
+  html { background: #f4f1ee; }
+  body {
+    font: 10.5pt/1.45 "Manrope", Arial, sans-serif;
+    color: var(--text);
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 15mm 16mm;
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  strong { color: var(--ink); font-weight: 700; }
+  header { padding-bottom: 12pt; border-bottom: 2pt solid var(--acc); }
+  h1 { font-size: 27pt; line-height: 1.1; letter-spacing: -0.03em; color: var(--ink); font-weight: 800; }
+  .title { font-size: 12pt; font-weight: 700; color: var(--acc); margin-top: 3pt; }
+  .contact { display: flex; flex-wrap: wrap; gap: 2pt 12pt; margin-top: 7pt; font-size: 9.8pt; color: var(--muted); }
+  section { margin-top: 12pt; }
+  h2 {
+    font-size: 12pt; font-weight: 800; color: var(--ink); letter-spacing: -0.01em;
+    padding-bottom: 3pt; margin-bottom: 7pt; border-bottom: 0.75pt solid var(--line);
+    break-after: avoid;
+  }
+  article { margin-bottom: 9pt; }
+  .head, .place, .sum { break-after: avoid; }
+  li { break-inside: avoid; }
+  .head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  h3 { font-size: 11.5pt; color: var(--ink); font-weight: 800; letter-spacing: -0.01em; }
+  h3 span { font-weight: 600; color: var(--acc); }
+  .dates { font-size: 9.8pt; font-weight: 700; color: var(--muted); white-space: nowrap; }
+  .place { font-size: 9.6pt; color: var(--muted); }
+  .sum { margin-top: 3pt; color: var(--ink); font-weight: 500; }
+  ul { margin: 3pt 0 0 12pt; }
+  li { margin: 1.5pt 0; padding-left: 2pt; }
+  li::marker { color: var(--acc); }
+  .meta { font-size: 9.8pt; margin-top: 3pt; }
+  .skills { list-style: none; margin: 0; }
+  .skills li { padding: 0; margin: 2.5pt 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18pt; break-inside: avoid; }
+  @media print {
+    html { background: none; }
+    body { padding: 0; max-width: none; }
+  }
+</style>

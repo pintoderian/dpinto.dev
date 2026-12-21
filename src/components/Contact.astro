@@ -1,0 +1,36 @@
+---
+import { Icon } from "astro-icon/components";
+import { profile } from "@/data/profile";
+
+const year = new Date().getFullYear();
+---
+
+<section class="end row" id="contacto">
+  <div class="col">
+    <h2 data-for="equipo">¿Tiene una vacante? Será un gusto conversar.</h2>
+    <h2 data-for="cliente">¿Desea iniciar su proyecto?</h2>
+    <p>Escríbame con un resumen de lo que necesita y le responderé con preguntas concretas y una propuesta.</p>
+    <div class="ctas">
+      <a class="btn btn-acc" href={`mailto:${profile.email}`}><Icon name="solar:letter-linear" />{profile.email}</a>
+      <a class="btn btn-line" href={profile.social.linkedin}><Icon name="solar:user-id-linear" />LinkedIn</a>
+      <a class="btn btn-line" href={profile.social.github}><Icon name="solar:code-square-linear" />GitHub</a>
+      <a class="btn btn-line" href={profile.cvPath} download><Icon name="solar:download-minimalistic-linear" />CV en PDF</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="col">
+    <span>© {year} {profile.name}</span>
+    <span>{profile.location} ({profile.timezone}) · <a href={profile.company.url}>{profile.company.name}</a></span>
+  </div>
+</footer>
+
+<style>
+  .end .col { padding-top: 80px; padding-bottom: 80px; text-align: center; }
+  h2 { font-size: clamp(32px, 5vw, 54px); font-weight: 800; max-width: 14em; margin: 0 auto; }
+  p { color: var(--text); font-size: 18px; margin: 14px auto 28px; max-width: 30em; }
+  .ctas { justify-content: center; }
+  footer .col { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 22px; font-size: 13px; color: var(--muted); }
+  footer a:hover { color: var(--ink); }
+</style>

@@ -1,0 +1,36 @@
+---
+import { Icon } from "astro-icon/components";
+import { services, steps } from "@/data/profile";
+---
+
+<section class="sec row" id="servicios">
+  <div class="col">
+    <p class="lab"><Icon name="solar:hand-shake-linear" />Servicios</p>
+    <h2>Cómo puedo ayudarle</h2>
+    <p class="lede">Me sumo a su equipo como senior, asumo su proyecto de principio a fin o le asesoro por horas.</p>
+    <div class="svc">
+      {services.map((s) => (
+        <div><Icon name={s.icon} /><h3>{s.title}</h3><p>{s.text}</p></div>
+      ))}
+    </div>
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li><span>Paso {i + 1}</span><h3>{s.title}</h3><p>{s.text}</p></li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .svc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; }
+  .svc div { border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: var(--surface); }
+  .svc :global(svg) { font-size: 30px; color: var(--acc); }
+  .svc h3 { font-size: 17px; margin: 10px 0 4px; }
+  .svc p { font-size: 14.5px; color: var(--muted); }
+  .steps { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 34px; }
+  .steps li { border-top: 2px solid var(--ink); padding-top: 14px; }
+  .steps span { font-size: 13px; font-weight: 800; color: var(--acc); }
+  .steps h3 { font-size: 17px; margin: 4px 0; }
+  .steps p { font-size: 14.5px; color: var(--muted); }
+  @media (max-width: 820px) { .svc, .steps { grid-template-columns: 1fr; } }
+</style>

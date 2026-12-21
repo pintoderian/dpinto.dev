@@ -1,0 +1,46 @@
+---
+import { Icon } from "astro-icon/components";
+import { certifications, education, skills } from "@/data/profile";
+---
+
+<section class="sec row" id="formacion">
+  <div class="col">
+    <p class="lab"><Icon name="solar:square-academic-cap-linear" />Formación</p>
+    <h2>Educación, certificación y habilidades</h2>
+    <div class="two">
+      <div>
+        <h3 class="t">Educación</h3>
+        {education.map((e) => (
+          <div class="edu"><h4>{e.title}</h4><p>{e.school}</p><p class="dates">{e.dates}</p></div>
+        ))}
+      </div>
+      <div>
+        <h3 class="t">Certificación</h3>
+        <ul class="certs">
+          {certifications.map((c) => <li><Icon name="solar:medal-ribbon-star-linear" />{c}</li>)}
+        </ul>
+      </div>
+    </div>
+    <div class="skills">
+      {skills.map((s) => (
+        <div><h3><Icon name={s.icon} />{s.group}</h3><p>{s.items}</p></div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 24px; }
+  .t { font-size: 14px; color: var(--muted); margin-bottom: 10px; letter-spacing: 0; }
+  .edu h4 { font-size: 17px; letter-spacing: -0.02em; }
+  .edu p { font-size: 15px; color: var(--text); }
+  .edu .dates { color: var(--muted); }
+  .certs { list-style: none; font-size: 15px; font-weight: 700; }
+  .certs li { display: flex; gap: 8px; align-items: center; }
+  .certs :global(svg) { color: var(--acc); font-size: 20px; }
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 36px; margin-top: 34px; padding-top: 30px; border-top: 1px solid var(--line); }
+  .skills h3 { font-size: 15px; display: flex; gap: 8px; align-items: center; margin-bottom: 4px; letter-spacing: -0.01em; }
+  .skills h3 :global(svg) { color: var(--acc); font-size: 20px; }
+  .skills p { font-size: 14.5px; color: var(--muted); }
+  @media (max-width: 820px) { .two, .skills { grid-template-columns: 1fr; } }
+</style>

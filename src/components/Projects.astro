@@ -1,0 +1,125 @@
+---
+import { Icon } from "astro-icon/components";
+import { projects } from "@/data/profile";
+
+const [nimbus, erp, ...rest] = projects;
+const invoices = [
+  ["Factura 001-001-000245", "$ 1.240,00"],
+  ["Nota de crédito 001-002-018", "$ 86,40"],
+  ["Retención 001-003-000102", "$ 32,10"]
+];
+const modules = [
+  ["solar:calculator-linear", "Contabilidad", true],
+  ["solar:shop-linear", "Punto de venta", true],
+  ["solar:wallet-money-linear", "Tesorería", true],
+  ["solar:chat-round-dots-linear", "Inbox WhatsApp", true],
+  ["solar:cart-large-2-linear", "WooCommerce", false],
+  ["solar:star-linear", "Fidelización", true]
+] as const;
+---
+
+<section class="sec row" id="proyectos">
+  <div class="col">
+    <p class="lab"><Icon name="solar:folder-with-files-linear" />Proyectos</p>
+    <h2>Lo que he construido y opero hoy</h2>
+    <p class="lede">Productos propios y sistemas para clientes, todos en producción.</p>
+
+    <article class="proj">
+      <span class="tag"><Icon name={nimbus.icon} />SaaS propio</span>
+      <h3><a href={nimbus.url}>Nimbus, facturación electrónica del SRI</a></h3>
+      <p>Los 6 comprobantes con firma XAdES-BES, panel multiempresa con datos aislados, app móvil, API pública con portal para integradores y webhooks con idempotencia. Hoy migro su backend a Go y sus paneles a React.</p>
+      <p class="facts">{nimbus.facts.map((f) => <span><Icon name="solar:check-circle-linear" />{f}</span>)}</p>
+      <div class="shot" aria-hidden="true"><div class="win"><div class="dots"><b></b><b></b><b></b></div>
+        <div class="inv">
+          <div class="side">
+            <div class="on"><Icon name="solar:document-text-linear" />Comprobantes</div>
+            <div><Icon name="solar:users-group-rounded-linear" />Clientes</div>
+            <div><Icon name="solar:box-linear" />Productos</div>
+            <div><Icon name="solar:plug-circle-linear" />API y webhooks</div>
+          </div>
+          <div class="tbl">
+            <div><span>Comprobante</span><span>Total</span><span>Estado SRI</span></div>
+            {invoices.map(([doc, total]) => (
+              <div><span>{doc}</span><span>{total}</span><span class="ok"><Icon name="solar:check-circle-linear" />Autorizada</span></div>
+            ))}
+          </div>
+        </div>
+      </div></div>
+    </article>
+
+    <article class="proj">
+      <span class="tag"><Icon name={erp.icon} />SaaS propio</span>
+      <h3>Nimbus ERP, un ERP multiempresa por módulos</h3>
+      <p>{erp.text}</p>
+      <p class="facts">{erp.facts.map((f) => <span><Icon name="solar:check-circle-linear" />{f}</span>)}</p>
+      <div class="shot" aria-hidden="true"><div class="win"><div class="dots"><b></b><b></b><b></b></div>
+        <div class="mods">
+          {modules.map(([icon, label, on]) => (
+            <div><span><Icon name={icon} />{label}</span><i class:list={["tg", { off: !on }]}></i></div>
+          ))}
+        </div>
+      </div></div>
+    </article>
+
+    <div class="more">
+      <h3>Más proyectos</h3>
+      <div class="pjs">
+        {rest.map((p) => (
+          <article class="pj">
+            <Icon name={p.icon} class="pj-ic" />
+            <p class="pj-type">{p.kind}</p>
+            <h4>{p.url ? <a href={p.url}>{p.name}</a> : p.name}</h4>
+            <p class="pj-text">{p.text}</p>
+            <p class="facts">{p.facts.map((f) => <span><Icon name="solar:check-circle-linear" />{f}</span>)}</p>
+            <p class="chips">{p.stack.map((s) => <span>{s}</span>)}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proj { padding-top: 48px; }
+  .tag { display: inline-flex; gap: 6px; align-items: center; border: 2px solid var(--ink); border-radius: 99px; padding: 2px 12px; font-size: 13px; font-weight: 700; }
+  .proj h3 { font-size: clamp(24px, 3vw, 30px); font-weight: 800; margin: 14px 0 6px; }
+  .proj h3 a:hover, .pj h4 a:hover { color: var(--acc); }
+  .proj > p { color: var(--text); font-size: 16.5px; font-weight: 500; max-width: 38em; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 12px; font-size: 14px; font-weight: 700; color: var(--acc-ink); }
+  .facts span { display: inline-flex; gap: 6px; align-items: center; }
+  .shot { margin-top: 26px; border: 1px solid var(--line); border-radius: 18px; background: var(--bg2); padding: 20px 20px 0; overflow: hidden; }
+  .win { background: var(--surface); border: 1px solid var(--line); border-bottom: 0; border-radius: 12px 12px 0 0; padding: 16px; font-size: 13px; color: var(--text); }
+  .dots { display: flex; gap: 6px; margin-bottom: 14px; }
+  .dots b { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .inv { display: grid; grid-template-columns: 160px 1fr; gap: 16px; }
+  .side div { display: flex; gap: 8px; align-items: center; padding: 8px 10px; border-radius: 8px; color: var(--muted); }
+  .side div.on { background: var(--acc-soft); color: var(--acc-ink); font-weight: 700; }
+  .tbl div { display: grid; grid-template-columns: 1fr 90px 100px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: center; }
+  .tbl div:first-child { font-weight: 700; color: var(--muted); font-size: 12px; }
+  .ok { display: inline-flex; gap: 4px; align-items: center; color: var(--ok); font-weight: 700; }
+  .mods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mods div { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+  .mods span { display: flex; gap: 8px; align-items: center; font-weight: 600; }
+  .mods span :global(svg) { color: var(--acc); font-size: 17px; }
+  .tg { width: 30px; height: 18px; border-radius: 99px; background: var(--acc); position: relative; }
+  .tg::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+  .tg.off { background: var(--line); }
+  .tg.off::after { right: auto; left: 2px; }
+  .more { margin-top: 56px; }
+  .more > h3 { font-size: 15px; color: var(--muted); font-weight: 700; letter-spacing: 0; }
+  .pjs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 16px; border-top: 1px solid var(--line); }
+  .pj { padding: 28px 0; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; }
+  .pj:nth-child(odd) { padding-right: 28px; border-right: 1px dashed var(--dash); }
+  .pj:nth-child(even) { padding-left: 28px; }
+  .pj :global(.pj-ic) { font-size: 30px; color: var(--acc); }
+  .pj-type { font-size: 13px; font-weight: 700; color: var(--muted); margin-top: 10px; }
+  .pj h4 { font-size: 22px; letter-spacing: -0.03em; line-height: 1.2; margin: 2px 0 8px; }
+  .pj-text { color: var(--text); font-size: 15px; }
+  .pj .chips { margin-top: auto; padding-top: 14px; }
+  @media (max-width: 820px) {
+    .pjs, .mods, .inv { grid-template-columns: 1fr; }
+    .side { display: none; }
+    .tbl div { grid-template-columns: 1fr 76px 92px; font-size: 12px; }
+    .pj:nth-child(n) { padding: 24px 0; border-right: 0; }
+  }
+</style>
